@@ -93,13 +93,13 @@ before a push.
 
 ## Baseline deviations
 
-This module follows the [engineering baseline](https://github.com/andygeiss/baseline).
+This module follows the [engineering baseline](https://github.com/engineering-baseline/dev).
 Four of its library rules collide with the job in [SPEC.md](SPEC.md), because the
 exported names have to mirror Arduino's C API for the transpiler to match them. All four
 are waived on the record:
 
 - **No package-level mutable state**
-  ([project-types/library.md](https://github.com/andygeiss/baseline/blob/main/project-types/library.md))
+  ([project-types/library.md](https://github.com/engineering-baseline/dev/blob/main/project-types/library.md))
   — waived 2026-09-06 by Andy. An Arduino sketch keeps pin and network state in globals,
   and the transpiler maps these onto them. Scoped to the exported variables in `digital`
   (`GPIOModes`, `GPIOValues`), `serial` (`AvailableN`, `Baud`) and `wifi` (`Current*`);
@@ -107,20 +107,20 @@ are waived on the record:
   goroutine, which the package docs say.
 
 - **`context.Context` first on anything that blocks**
-  ([stack/go.md](https://github.com/andygeiss/baseline/blob/main/stack/go.md))
+  ([stack/go.md](https://github.com/engineering-baseline/dev/blob/main/stack/go.md))
   — waived 2026-09-06 by Andy. Arduino's `delay()` takes no context and a sketch has
   nothing to cancel it from. Scoped to `timer.Delay`, the only call in the module that
   blocks.
 
 - **A library returns, it does not print**
-  ([project-types/library.md](https://github.com/andygeiss/baseline/blob/main/project-types/library.md))
+  ([project-types/library.md](https://github.com/engineering-baseline/dev/blob/main/project-types/library.md))
   — waived 2026-09-06 by Andy. Printing is what these calls are: they become
   `Serial.print` in the sketch. Scoped to `serial.Print`, `serial.Println`,
   `wifi.Client.Println` and `wifi.Client.Write`, which write to standard output and
   nowhere else. Nothing in the module logs.
 
 - **The consumer declares the interface**
-  ([patterns/go-ports-adapters.md](https://github.com/andygeiss/baseline/blob/main/patterns/go-ports-adapters.md))
+  ([patterns/go-ports-adapters.md](https://github.com/engineering-baseline/dev/blob/main/patterns/go-ports-adapters.md))
   — waived 2026-09-06 by Andy. `Controller` is declared here rather than by the caller,
   because the transpiler has to recognise one agreed shape to emit `setup()` and
   `loop()` from. Scoped to that one two-method interface; adding a third method would be
@@ -137,4 +137,4 @@ Both keep the race detector, shuffling and the other build checks.
 Use `make ci-full` for production. A new checkout, changed build settings,
 sensitive paths and unmapped changes also run the full suite. Keep
 [the selector](scripts/testscope.go) in sync with the
-[engineering baseline](https://github.com/andygeiss/baseline/blob/v6.3.0/operations/ci.md#selecting-tests).
+[engineering baseline](https://github.com/engineering-baseline/dev/blob/v6.3.0/operations/ci.md#selecting-tests).

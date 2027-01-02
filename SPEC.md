@@ -15,7 +15,7 @@ change. The deviations that shape forces are listed under *Baseline deviations* 
 [README.md](README.md).
 
 **Done means:**
-[checklists/library.md](https://github.com/andygeiss/baseline/blob/main/checklists/library.md)
+[checklists/library.md](https://github.com/engineering-baseline/dev/blob/main/checklists/library.md)
 walked, and `make ci` green on the commit being pushed.
 On the host, writing to a negative pin creates no GPIO entry. Pin zero
 and the highest supported pin remain valid.
